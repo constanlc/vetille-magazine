@@ -10,7 +10,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
@@ -24,6 +25,49 @@
       font-family: "DM Sans", sans-serif;
       overflow: hidden;
     }
+
+    /* INTRODUCTION VETILLE */
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      cursor: pointer;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .intro-screen img {
+      width: 105px;
+      height: 105px;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.94);
+      animation: logoEntrance 1.2s ease forwards;
+    }
+
+    .intro-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes logoEntrance {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* PAGE PRINCIPALE */
 
     .page {
       height: 100vh;
@@ -91,14 +135,14 @@
     }
 
     .tagline {
-  margin-top: 25px;
-  font-family: "Bodoni Moda", serif;
-  font-style: normal;
-  font-weight: 400;
-  font-size: clamp(16px, 2vw, 27px);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
+      margin-top: 25px;
+      font-family: "Bodoni Moda", serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: clamp(16px, 2vw, 27px);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
 
     .separator {
       width: 65px;
@@ -232,17 +276,52 @@
       .image-track img {
         height: 45vh;
       }
+
+      .intro-screen img {
+        width: 85px;
+        height: 85px;
+      }
     }
+
+    /* ACCESSIBILITE */
 
     @media (prefers-reduced-motion: reduce) {
       .image-track {
         animation: none;
       }
+
+      .intro-screen,
+      .intro-screen img {
+        animation: none;
+        transition: none;
+      }
+
+      .intro-screen img {
+        opacity: 1;
+        transform: none;
+      }
     }
+
   </style>
 </head>
 
 <body>
+
+  <!-- ECRAN D'INTRODUCTION -->
+
+  <button
+    class="intro-screen"
+    id="introScreen"
+    type="button"
+    aria-label="Passer l'introduction VETILLE"
+  >
+    <img
+      src="vetille-monogram.svg"
+      alt=""
+    >
+  </button>
+
+  <!-- PAGE D'ACCUEIL -->
 
   <main class="page">
 
@@ -260,13 +339,28 @@
           <a href="#">MAGAZINE</a>
           <a href="#">RUBRIQUES</a>
           <a href="#">ÉQUIPE</a>
-          <a href="https://www.instagram.com/vetille.magazine/" target="_blank" rel="noopener noreferrer" aria-label="Instagram VETILLE">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3" y="3" width="18" height="18" rx="5"/>
-    <circle cx="12" cy="12" r="4"/>
-    <circle cx="18" cy="6" r="0.8" fill="currentColor"/>
-  </svg>
-</a>
+
+          <a
+            href="https://www.instagram.com/vetille.magazine/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram VETILLE"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="18" cy="6" r="0.8" fill="currentColor"/>
+            </svg>
+          </a>
         </nav>
 
       </header>
@@ -294,35 +388,69 @@
 
     </section>
 
+    <!-- GALERIE PHOTOGRAPHIQUE -->
+
     <section class="gallery">
 
       <div class="image-track">
 
         <div class="image-set">
 
-          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000" alt="Paris">
+          <img
+            src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000"
+            alt="Paris"
+          >
 
-          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="Mode">
+          <img
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000"
+            alt="Mode"
+          >
 
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Paysage">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000"
+            alt="Paysage"
+          >
 
-          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art">
+          <img
+            src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000"
+            alt="Art"
+          >
 
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000" alt="Mode">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000"
+            alt="Mode"
+          >
 
         </div>
 
+        <!-- REPETITION POUR LE DEFILEMENT CONTINU -->
+
         <div class="image-set" aria-hidden="true">
 
-          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000" alt="">
+          <img
+            src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000"
+            alt=""
+          >
 
-          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="">
+          <img
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000"
+            alt=""
+          >
 
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000"
+            alt=""
+          >
 
-          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="">
+          <img
+            src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000"
+            alt=""
+          >
 
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000" alt="">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000"
+            alt=""
+          >
 
         </div>
 
@@ -330,7 +458,38 @@
 
     </section>
 
-  </main> 
+  </main>
+
+  <!-- ANIMATION DE L'INTRODUCTION -->
+
+  <script>
+    const intro = document.getElementById("introScreen");
+
+    let introClosed = false;
+
+    function closeIntro() {
+      if (!intro || introClosed) return;
+
+      introClosed = true;
+      intro.classList.add("is-hidden");
+
+      setTimeout(() => {
+        intro.remove();
+      }, 850);
+    }
+
+    // Duree de l'introduction : environ 2,2 secondes
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    setTimeout(closeIntro, reducedMotion ? 0 : 2200);
+
+    // Possibilite de passer l'introduction en cliquant
+
+    intro.addEventListener("click", closeIntro);
+  </script>
 
 </body>
 </html>
